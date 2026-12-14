@@ -55,6 +55,7 @@ export class GuideDetailComponent {
     }
 
     city = computed(() => this.guide.value()?.destination.split(',')[0])
+    places = computed(() => { const g = this.guide.value(); return g ? placesToVisit(g) : []; });
     notFound = computed(() => (this.guide.error() as HttpErrorResponse | undefined)?.status === 404);
     guide = httpResource<GuideDetail>(() => `/guides/${this.slug()}`);
 
@@ -76,8 +77,8 @@ export class GuideDetailComponent {
     if (this.guide.hasValue()) {
       const guide = this.guide.value();
       this.seo.update({
-        title: guide.title,
-        description: guide.metaDescription,
+        title: searchTitle(guide),
+        description: searchDescription(guide),
         path: `/guides/${guide.slug}`,
         image: this.heroImage(guide),
       });
@@ -157,4 +158,26 @@ export class GuideDetailComponent {
             ],
         };
     }
+}
+
+// Search Console shows people search "X itinerary for N days", "places to visit in X in N days"
+// and "X trip plan", so the search title and description cover all three wordings.
+const cityOf = (g: GuideDetail) => g.destination.split(',')[0].trim();
+
+export function placesToVisit(g: GuideDetail): { name: string; day: number }[] {
+    const seen = new Set<string>();
+    return g.days.flatMap((d, i) => d.activities.map((a) => ({ name: a.name, day: d.dayNo ?? i + 1 })))
+        .filter((p) => !seen.has(p.name) && seen.add(p.name));
+}
+
+export function searchTitle(g: GuideDetail): string {
+    const n = g.days.length;
+    return `${cityOf(g)} Itinerary for ${n} Day${n === 1 ? '' : 's'}: Places to Visit, Map & Budget`;
+}
+
+export function searchDescription(g: GuideDetail): string {
+    const n = g.days.length;
+    const top = placesToVisit(g).slice(0, 3).map((p) => p.name).join(', ');
+    const text = `${n}-day ${cityOf(g)} trip plan: ${top}. Day-by-day route with map, best time to visit, budget in ₹ and FAQs. Free to customise.`;
+    return text.length <= 160 ? text : text.slice(0, 157).replace(/[ ,]+\S*$/, '') + '…';
 }

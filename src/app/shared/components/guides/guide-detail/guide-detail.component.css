@@ -77,3 +77,8 @@
 
 .related-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
 @media (max-width: 640px) { .related-grid { grid-template-columns: 1fr; } }
+
+.places { margin: 0 0 40px; }
+.places h2 { font-size: 22px; margin-bottom: 12px; }
+.places ol { padding-left: 22px; display: grid; gap: 6px; }
+.places li { font-size: 15px; line-height: 1.6; }

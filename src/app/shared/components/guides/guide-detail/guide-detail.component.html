@@ -47,6 +47,17 @@
             <p class="guide-overview">{{ g.travelInfo!.overview }}</p>
         }
 
+        @if (places().length) {
+            <section class="places">
+                <h2>Places to visit in {{ city() }} in {{ g.days.length }} {{ g.days.length === 1 ? 'day' : 'days' }}</h2>
+                <ol>
+                    @for (p of places(); track p.name) {
+                        <li>{{ p.name }} <span class="muted">· Day {{ p.day }}</span></li>
+                    }
+                </ol>
+            </section>
+        }
+
         <div class="day-list">
             @for (day of g.days; track day.dayNo) {
                 <section class="day-block">
