@@ -94,8 +94,15 @@ export class LandingComponent implements OnInit {
                     '@type': 'Organization',
                     '@id': 'https://roamwise.live/#organization',
                     name: 'Roamwise',
+                    alternateName: 'Roamwise AI Trip Planner',
                     url: 'https://roamwise.live/',
                     logo: 'https://roamwise.live/logo.png',
+                    // ties the brand to our profiles so searches for "roamwise" resolve to this site
+                    sameAs: [
+                        'https://www.producthunt.com/products/roamwise-2',
+                        'https://in.pinterest.com/sharmasubham123/',
+                        'https://github.com/subham22/roamwise-frontend',
+                    ],
                 },
             ],
         });

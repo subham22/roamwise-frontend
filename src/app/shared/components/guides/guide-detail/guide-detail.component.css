@@ -80,5 +80,6 @@
 
 .places { margin: 0 0 40px; }
 .places h2 { font-size: 22px; margin-bottom: 12px; }
-.places ol { padding-left: 22px; display: grid; gap: 6px; }
+.places ol { padding-left: 22px; display: grid; gap: 14px; }
+.place-about { color: var(--color-muted); margin-top: 4px; }
 .places li { font-size: 15px; line-height: 1.6; }

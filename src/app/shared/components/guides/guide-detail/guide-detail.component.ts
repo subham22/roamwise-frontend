@@ -9,12 +9,12 @@ import { Router, RouterModule } from '@angular/router';
 import { AuthService } from '../../../services/auth.service';
 import { TripService } from '../../../services/trip.service';
 import { AnalyticsService } from '../../../services/analytics.service';
-import { NgOptimizedImage } from '@angular/common';
+import { DatePipe, NgOptimizedImage } from '@angular/common';
 import { GuideCardComponent } from '../../guide-card/guide-card.component';
 
 @Component({
     selector: 'app-guide-detail',
-    imports: [PublicFooterComponent, PublicNavComponent, RouterModule, NgOptimizedImage, GuideCardComponent],
+    imports: [PublicFooterComponent, PublicNavComponent, RouterModule, NgOptimizedImage, GuideCardComponent, DatePipe],
     templateUrl: './guide-detail.component.html',
     styleUrl: './guide-detail.component.css',
 })
@@ -164,10 +164,15 @@ export class GuideDetailComponent {
 // and "X trip plan", so the search title and description cover all three wordings.
 const cityOf = (g: GuideDetail) => g.destination.split(',')[0].trim();
 
-export function placesToVisit(g: GuideDetail): { name: string; day: number }[] {
+// Schedule entries like "Lunch Break" or "Departure from Kaza" belong in the day plan, not in "places to visit"
+const NOT_A_PLACE = /^(lunch|dinner|breakfast|return to|departure from|arrival at)\b/i;
+
+export function placesToVisit(g: GuideDetail): { name: string; day: number; about?: string }[] {
     const seen = new Set<string>();
+    const about = new Map((g.travelInfo?.places ?? []).map((p) => [p.name.trim().toLowerCase(), p.about]));
     return g.days.flatMap((d, i) => d.activities.map((a) => ({ name: a.name, day: d.dayNo ?? i + 1 })))
-        .filter((p) => !seen.has(p.name) && seen.add(p.name));
+        .filter((p) => !NOT_A_PLACE.test(p.name) && !seen.has(p.name) && seen.add(p.name))
+        .map((p) => ({ ...p, about: about.get(p.name.trim().toLowerCase()) }));
 }
 
 export function searchTitle(g: GuideDetail): string {
@@ -178,6 +183,6 @@ export function searchTitle(g: GuideDetail): string {
 export function searchDescription(g: GuideDetail): string {
     const n = g.days.length;
     const top = placesToVisit(g).slice(0, 3).map((p) => p.name).join(', ');
-    const text = `${n}-day ${cityOf(g)} trip plan: ${top}. Day-by-day route with map, best time to visit, budget in ₹ and FAQs. Free to customise.`;
+    const text = `${n}-day ${cityOf(g)} trip plan: ${top}. Day-by-day route with map, budget in ₹, where to stay and what to eat. Free to customise.`;
     return text.length <= 160 ? text : text.slice(0, 157).replace(/[ ,]+\S*$/, '') + '…';
 }

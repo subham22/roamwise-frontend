@@ -19,6 +19,9 @@ export interface GuideTravelInfo {
 	budget: string;
 	tips?: string[];
 	faqs?: { question: string; answer: string }[];
+	whereToStay?: string | null;
+	foodToTry?: string[] | null;
+	places?: { name: string; about: string }[] | null;
 }
 
 export interface GuideDayResponse {
