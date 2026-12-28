@@ -29,7 +29,12 @@
 
         <header class="guide-head">
             <h1>{{ g.title }}</h1>
-            <p class="guide-sub">{{ g.destination }}</p>
+            <p class="guide-sub">
+                {{ g.destination }}
+                @if (g.updatedAt) {
+                    · Updated <time [attr.datetime]="g.updatedAt">{{ g.updatedAt | date: 'MMMM y' }}</time>
+                }
+            </p>
             <div class="customize-cta">
                 <button type="button" class="btn btn-primary" (click)="customize()" [disabled]="copying()">
                     {{ copying() ? 'Copying…' : 'Customize this itinerary' }}
@@ -52,7 +57,12 @@
                 <h2>Places to visit in {{ city() }} in {{ g.days.length }} {{ g.days.length === 1 ? 'day' : 'days' }}</h2>
                 <ol>
                     @for (p of places(); track p.name) {
-                        <li>{{ p.name }} <span class="muted">· Day {{ p.day }}</span></li>
+                        <li>
+                            <strong>{{ p.name }}</strong> <span class="muted">· Day {{ p.day }}</span>
+                            @if (p.about) {
+                                <p class="place-about">{{ p.about }}</p>
+                            }
+                        </li>
                     }
                 </ol>
             </section>
@@ -108,8 +118,20 @@
                 <p>{{ info.howToReach }}</p>
                 <h3>Getting around</h3>
                 <p>{{ info.gettingAround }}</p>
-                <h3>{{ city() }} trip budget</h3>
+                <h3>{{ city() }} trip budget for {{ g.days.length }} {{ g.days.length === 1 ? 'day' : 'days' }}</h3>
                 <p>{{ info.budget }}</p>
+                @if (info.whereToStay) {
+                    <h3>Where to stay in {{ city() }}</h3>
+                    <p>{{ info.whereToStay }}</p>
+                }
+                @if (info.foodToTry?.length) {
+                    <h3>Food to try in {{ city() }}</h3>
+                    <ul>
+                        @for (food of info.foodToTry; track $index) {
+                            <li>{{ food }}</li>
+                        }
+                    </ul>
+                }
                 @if (info.tips?.length) {
                     <h3>Local tips</h3>
                     <ul>

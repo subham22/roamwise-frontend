@@ -5,18 +5,19 @@ const act = (name: string) => ({ name } as any);
 const guide = {
   destination: 'Tirupati, India',
   days: [
-    { dayNo: 1, activities: [act('Sri Venkateswara Temple'), act('Kapila Theertham')] },
+    { dayNo: 1, activities: [act('Sri Venkateswara Temple'), act('Lunch Break'), act('Kapila Theertham')] },
     { dayNo: 2, activities: [act('Sri Venkateswara Temple'), act('Talakona Waterfall'), act('ISKCON Tirupati')] },
   ],
+  travelInfo: { places: [{ name: 'kapila theertham ', about: 'A waterfall and Shiva temple.' }] },
 } as unknown as GuideDetail;
 
 describe('guide SEO helpers', () => {
-  it('lists each place once with the day it first appears', () => {
+  it('lists each real place once with the day it first appears and its description', () => {
     expect(placesToVisit(guide)).toEqual([
-      { name: 'Sri Venkateswara Temple', day: 1 },
-      { name: 'Kapila Theertham', day: 1 },
-      { name: 'Talakona Waterfall', day: 2 },
-      { name: 'ISKCON Tirupati', day: 2 },
+      { name: 'Sri Venkateswara Temple', day: 1, about: undefined },
+      { name: 'Kapila Theertham', day: 1, about: 'A waterfall and Shiva temple.' },
+      { name: 'Talakona Waterfall', day: 2, about: undefined },
+      { name: 'ISKCON Tirupati', day: 2, about: undefined },
     ]);
   });
 
