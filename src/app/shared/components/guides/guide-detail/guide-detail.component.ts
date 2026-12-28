@@ -87,6 +87,15 @@ export class GuideDetailComponent {
   });
 }
 
+    // Trip plans in India get passed around in WhatsApp groups; each share is a free visit
+    whatsappShare(g: GuideDetail): string {
+        return 'https://wa.me/?text=' + encodeURIComponent(`${g.title} – free day-by-day plan with map: ${environment.siteUrl}guides/${g.slug}`);
+    }
+
+    analyticsShare(): void {
+        this.analytics.event('guide_share_whatsapp', { guide: this.slug() });
+    }
+
     // Turns the Google photo reference into a real, public image URL
     heroImage(g: GuideDetail): string {
         if (!g.heroImageUrl) {
@@ -183,6 +192,6 @@ export function searchTitle(g: GuideDetail): string {
 export function searchDescription(g: GuideDetail): string {
     const n = g.days.length;
     const top = placesToVisit(g).slice(0, 3).map((p) => p.name).join(', ');
-    const text = `${n}-day ${cityOf(g)} trip plan: ${top}. Day-by-day route with map, budget in ₹, where to stay and what to eat. Free to customise.`;
+    const text = `${n}-day ${cityOf(g)} trip plan: ${top}. Day-by-day map, ₹ budget, where to stay & what to eat.`;
     return text.length <= 160 ? text : text.slice(0, 157).replace(/[ ,]+\S*$/, '') + '…';
 }
