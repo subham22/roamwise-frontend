@@ -40,13 +40,15 @@ export class LandingComponent implements OnInit {
 
     tripForm!: FormGroup;
 
+    // Guides with the most Search Console impressions at positions 5-12 (Dec 2026):
+    // homepage links help push them onto page 1. Revisit as rankings move.
     private readonly featuredSlugs = [
-        'goa-india-3-days', // most-searched lengths from keyword research
-        'jaipur-india-2-days',
-        'udaipur-india-3-days',
-        'manali-india-4-days',
-        'rishikesh-india-4-days',
-        'munnar-india-3-days',
+        'aizawl-india-2-days',
+        'chandigarh-india-2-days',
+        'guwahati-india-2-days',
+        'kalimpong-india-2-days',
+        'indore-india-2-days',
+        'bhubaneswar-india-2-days',
     ];
 
     guides = httpResource<GuideSummary[]>(() => '/guides');

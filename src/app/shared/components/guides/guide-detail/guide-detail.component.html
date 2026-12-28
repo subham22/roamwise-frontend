@@ -39,6 +39,8 @@
                 <button type="button" class="btn btn-primary" (click)="customize()" [disabled]="copying()">
                     {{ copying() ? 'Copying…' : 'Customize this itinerary' }}
                 </button>
+                <a class="btn btn-ghost" [href]="whatsappShare(g)" target="_blank" rel="noopener"
+                    (click)="analyticsShare()">Share on WhatsApp</a>
                 <span class="muted">
                     {{ isLoggedIn() ? 'Saves a copy to your trips that you can edit.' : 'Free account — edit days, swap places, export to PDF.' }}
                 </span>
